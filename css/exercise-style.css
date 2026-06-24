@@ -1,0 +1,534 @@
+/* ============================================================
+   exercise-style.css - Estilos compartidos para ejercicios
+   ============================================================ */
+
+/* === RESET Y BASE === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    padding: 2rem;
+    color: #e8e4d8;
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+.exercise-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 2rem;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* === HEADER === */
+.exercise-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(243, 156, 18, 0.3);
+    padding-bottom: 1rem;
+}
+
+.exercise-header h1 {
+    font-size: 2rem;
+    color: #f39c12;
+}
+
+.exercise-header .subtitle {
+    color: #b0c4de;
+    font-size: 0.9rem;
+}
+
+/* === INFO BAR === */
+.info-bar {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #b0c4de;
+}
+
+.info-bar strong {
+    color: #f39c12;
+}
+
+/* === SECCIONES === */
+.section {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 1.2rem;
+    padding: 1.2rem;
+    margin-bottom: 1.8rem;
+    border-left: 5px solid #f39c12;
+}
+
+.section-title {
+    font-size: 1.3rem;
+    color: #f39c12;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.section p {
+    color: #b0c4de;
+    margin-bottom: 0.8rem;
+}
+
+/* === PREGUNTAS === */
+.question {
+    margin: 0.8rem 0;
+    padding: 0.8rem 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.question p {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #e8e4d8;
+}
+
+.options {
+    list-style: none;
+    margin-left: 1rem;
+}
+
+.options li {
+    margin: 0.3rem 0;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.5rem;
+    transition: 0.2s;
+}
+
+.options li:hover {
+    background: rgba(243, 156, 18, 0.08);
+}
+
+input[type="radio"] {
+    margin-right: 8px;
+    accent-color: #f39c12;
+}
+
+/* === TABLAS === */
+.table-wrapper {
+    overflow-x: auto;
+    margin: 0.5rem 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+th, td {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: middle;
+    color: #d4d0c4;
+}
+
+th {
+    background: rgba(243, 156, 18, 0.12);
+    color: #f39c12;
+    font-weight: 600;
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* === INPUTS EN TABLAS === */
+.table-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 4px 8px;
+    color: #e8e4d8;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.table-input:focus {
+    outline: none;
+    border-color: #f39c12;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* === SELECTS === */
+select {
+    background: rgba(255, 255, 255, 0.06);
+    color: #e8e4d8;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+select:focus {
+    outline: none;
+    border-color: #f39c12;
+}
+
+/* === INPUTS DE ESCRITURA === */
+.writing-input {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #e8e4d8;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.writing-input:focus {
+    outline: none;
+    border-color: #f39c12;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.writing-item {
+    margin: 0.6rem 0;
+    padding: 0.6rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0.8rem;
+}
+
+.writing-item p {
+    margin-bottom: 0.4rem;
+}
+
+/* === ESTADOS DE RESPUESTAS === */
+.correcto {
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.incorrecto {
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.match-correct {
+    color: #2ecc71;
+}
+
+.match-incorrect {
+    color: #e74c3c;
+}
+
+.writing-correct {
+    color: #2ecc71;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(46, 204, 113, 0.05);
+}
+
+.writing-incorrect {
+    color: #e74c3c;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(231, 76, 60, 0.05);
+}
+
+/* === BOTONES === */
+.btn-evaluate {
+    display: block;
+    width: 260px;
+    margin: 1rem auto;
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: #1a1a2e;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 3rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.25);
+}
+
+.btn-evaluate:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 25px rgba(243, 156, 18, 0.4);
+}
+
+/* === RESULTADOS === */
+.results {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 1.5rem;
+    display: none;
+    border: 2px solid rgba(243, 156, 18, 0.2);
+}
+
+.results h3 {
+    color: #f39c12;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.score-box {
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 0.5rem 0;
+    color: #e8e4d8;
+}
+
+.score-details {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 0.5rem 0;
+    color: #b0c4de;
+}
+
+.grade-box {
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 0.8rem;
+    border-radius: 1.5rem;
+    margin-top: 0.8rem;
+}
+
+.approved {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+.failed {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.2);
+}
+
+/* === ACCIONES === */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.06);
+    color: #d4d0c4;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.5rem 1.3rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.action-btn:hover {
+    background: rgba(243, 156, 18, 0.15);
+    border-color: #f39c12;
+    color: #f39c12;
+    transform: scale(1.02);
+}
+
+.action-btn-primary {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: #1a1a2e;
+    border: none;
+}
+
+.action-btn-primary:hover {
+    background: linear-gradient(135deg, #f1c40f, #f39c12);
+    color: #1a1a2e;
+}
+
+/* === FOOTER === */
+.footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    color: #4a6a8a;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .exercise-container {
+        padding: 1rem;
+        border-radius: 1rem;
+    }
+
+    .exercise-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .info-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        border-radius: 1rem;
+    }
+
+    .section {
+        padding: 0.8rem;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+    }
+
+    .btn-evaluate {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .action-btn {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+    }
+
+    .score-details {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+    }
+}
+/* ============================================================
+   ESTILOS PARA VERDADERO O FALSO
+   ============================================================ */
+
+.tf-wrapper {
+    overflow-x: auto;
+    margin: 0.5rem 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tf-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.tf-wrapper th,
+.tf-wrapper td {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: middle;
+    color: #d4d0c4;
+}
+
+.tf-wrapper th {
+    background: rgba(243, 156, 18, 0.12);
+    color: #f39c12;
+    font-weight: 600;
+}
+
+.tf-wrapper tr:hover td {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tf-select {
+    background: rgba(255, 255, 255, 0.06);
+    color: #e8e4d8;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.tf-select:focus {
+    outline: none;
+    border-color: #f39c12;
+}
+
+.tf-correct {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.tf-incorrect {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .tf-wrapper table {
+        font-size: 0.75rem;
+    }
+
+    .tf-wrapper th,
+    .tf-wrapper td {
+        padding: 6px 8px;
+    }
+
+    .tf-select {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.5rem;
+    }
+}
+/* ===== ESTILOS PARA CELDAS CORRECTAS/INCORRECTAS EN TABLA ===== */
+.celda-correcta {
+    background: rgba(46, 204, 113, 0.2) !important;
+    color: #2ecc71 !important;
+    font-weight: bold;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.celda-incorrecta {
+    background: rgba(231, 76, 60, 0.2) !important;
+    color: #e74c3c !important;
+    font-weight: bold;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.celda-correcta input,
+.celda-incorrecta input {
+    display: none;
+}
+
+/* Para inputs deshabilitados */
+.table-input:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}

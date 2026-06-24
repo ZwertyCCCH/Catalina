@@ -1,0 +1,231 @@
+/* ===== RESET Y BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+header {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 50px;
+}
+
+header h1 {
+    font-size: 3em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+header h1 span {
+    color: #f39c12;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #b0c4de;
+    margin-top: 8px;
+    font-weight: 300;
+}
+
+.description {
+    font-size: 1em;
+    color: #8aa0c0;
+    margin-top: 6px;
+    font-weight: 300;
+}
+
+/* ===== GRID DE CLASES ===== */
+.clases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+/* ===== TARJETA DE CLASE ===== */
+.clase-card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.clase-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== ENCABEZADO DE LA TARJETA ===== */
+.clase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.clase-numero {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2em;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(243, 156, 18, 0.4);
+}
+
+.clase-header h2 {
+    color: #ffffff;
+    font-size: 1.2em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ===== DESCRIPCIÓN ===== */
+.clase-descripcion {
+    color: #b0c4de;
+    font-size: 0.9em;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+/* ===== BOTONES ===== */
+.clase-botones {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85em;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    flex: 1;
+    justify-content: center;
+    min-width: 120px;
+}
+
+.btn-teoria {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.btn-teoria:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+    background: linear-gradient(135deg, #3ba3e6, #2e86c9);
+}
+
+.btn-ejercicios {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+.btn-ejercicios:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
+    background: linear-gradient(135deg, #3ddc84, #2cbf6a);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    color: #6a8aaa;
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+footer p {
+    font-size: 0.95em;
+}
+
+.footer-small {
+    font-size: 0.8em;
+    color: #4a6a8a;
+    margin-top: 4px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .subtitle {
+        font-size: 1em;
+    }
+
+    .clases-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .clase-card {
+        padding: 18px;
+    }
+
+    .clase-header h2 {
+        font-size: 1em;
+    }
+
+    .btn {
+        font-size: 0.8em;
+        padding: 8px 14px;
+        min-width: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .clase-botones {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .clase-numero {
+        width: 36px;
+        height: 36px;
+        font-size: 1em;
+    }
+}

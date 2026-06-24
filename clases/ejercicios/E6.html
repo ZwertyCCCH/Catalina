@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Clase 6: Química Inorgánica | Química General</title>
+    <link rel="stylesheet" href="../../css/exercise-style.css">
+</head>
+<body>
+
+<div class="exercise-container">
+    <div class="exercise-header">
+        <h1>📝 Ejercicios: Química Inorgánica</h1>
+        <div class="subtitle">Clase 6 · Química General</div>
+    </div>
+
+    <div class="info-bar" id="infoBar">
+        <div>📋 <strong>Secciones:</strong> Selección Múltiple (18) + Escritura (36) + V/F (10)</div>
+        <div>✅ Exigencia: 60% | Nota máxima: 7.0</div>
+        <div id="intentoInfo">🔄 Intento #1</div>
+    </div>
+
+    <div id="examContent">
+        <!-- SECCIÓN 1: SELECCIÓN MÚLTIPLE -->
+        <div class="section">
+            <div class="section-title">📌 I. Selección Múltiple</div>
+            <p>Selecciona la opción correcta para cada pregunta.</p>
+            <div id="multipleChoice"></div>
+        </div>
+
+        <!-- SECCIÓN 2: ESCRIBIR NOMBRES -->
+        <div class="section">
+            <div class="section-title">✏️ II. Escribir Nombres</div>
+            <p>Escribe el nombre del compuesto según la nomenclatura indicada (Stock, Sistemática o Tradicional).</p>
+            <div id="writingExercise"></div>
+        </div>
+
+        <!-- SECCIÓN 3: VERDADERO O FALSO -->
+        <div class="section">
+            <div class="section-title">⚖️ III. Verdadero o Falso</div>
+            <p>Determina si la clasificación del compuesto mostrado es correcta.</p>
+            <div id="trueFalse"></div>
+        </div>
+
+        <button class="btn-evaluate" id="evaluateBtn">✅ Evaluar respuestas</button>
+    </div>
+
+    <div id="results" class="results"></div>
+    <div class="footer">Química General · Clase 6: Química Inorgánica</div>
+</div>
+
+<script src="../../js/exercise-base.js"></script>
+<script src="../../js/exercise-multiple.js"></script>
+<script src="../../js/exercise-writing.js"></script>
+<script src="../../js/exercise-tf.js"></script>
+<script src="config/E6-config.js"></script>
+
+<script>
+    (function() {
+        'use strict';
+
+        const BASE = window.EjercicioBase;
+        const CONFIG = window.E6Config;
+
+        const CANTIDAD_WRITING = CONFIG.secciones.writing.cantidad || 36;
+        const CANTIDAD_POR_TIPO = 12; // 12 de cada nomenclatura
+
+        let state = {
+            evaluado: false,
+            mcRespuestas: [],
+            writingRespuestas: [],
+            tfRespuestas: [],
+            preguntasMC: [],
+            itemsWriting: [],
+            itemsTF: [],
+            mcCorrectas: 0,
+            writingCorrectas: 0,
+            tfCorrectas: 0
+        };
+
+        function init() {
+            const secciones = CONFIG.secciones;
+            state.preguntasMC = BASE.seleccionarItems(CONFIG.multipleChoice, secciones.multipleChoice.cantidad);
+            state.itemsTF = BASE.seleccionarItems(CONFIG.trueFalse, secciones.trueFalse.cantidad);
+
+            // Seleccionar 12 de cada tipo de nomenclatura
+            const writingStock = BASE.seleccionarItems(CONFIG.writingStock, CANTIDAD_POR_TIPO);
+            const writingSistematica = BASE.seleccionarItems(CONFIG.writingSistematica, CANTIDAD_POR_TIPO);
+            const writingTradicional = BASE.seleccionarItems(CONFIG.writingTradicional, CANTIDAD_POR_TIPO);
+
+            // Combinar y mezclar
+            state.itemsWriting = BASE.mezclarArray([...writingStock, ...writingSistematica, ...writingTradicional]);
+
+            state.mcRespuestas = new Array(state.preguntasMC.length).fill(null);
+            state.writingRespuestas = new Array(state.itemsWriting.length).fill("");
+            state.tfRespuestas = new Array(state.itemsTF.length).fill(null);
+
+            const intentos = BASE.registrarIntento(CONFIG.claseNumero);
+            document.getElementById('intentoInfo').textContent = `🔄 Intento #${intentos}`;
+
+            renderAll();
+            document.getElementById('evaluateBtn').addEventListener('click', evaluateAll);
+        }
+
+        function renderAll() {
+            MultipleChoice.renderizar('multipleChoice', state.preguntasMC, state.mcRespuestas, state.evaluado);
+            WritingExercise.renderizar('writingExercise', state.itemsWriting, state.writingRespuestas, state.evaluado);
+            TrueFalse.renderizar('trueFalse', state.itemsTF, state.tfRespuestas, state.evaluado);
+        }
+
+        function evaluateAll() {
+            if (!state.evaluado) {
+                state.mcRespuestas = MultipleChoice.obtenerRespuestas('multipleChoice', state.preguntasMC.length);
+                state.writingRespuestas = WritingExercise.obtenerRespuestas('writingExercise', state.itemsWriting.length);
+                state.tfRespuestas = TrueFalse.obtenerRespuestas('trueFalse', state.itemsTF.length);
+            }
+
+            state.mcCorrectas = MultipleChoice.evaluar(state.preguntasMC, state.mcRespuestas);
+            state.writingCorrectas = WritingExercise.evaluar(state.itemsWriting, state.writingRespuestas, false);
+            state.tfCorrectas = TrueFalse.evaluar(state.itemsTF, state.tfRespuestas);
+
+            const totalMC = state.preguntasMC.length;
+            const totalWriting = state.itemsWriting.length;
+            const totalTF = state.itemsTF.length;
+            const totalPreguntas = totalMC + totalWriting + totalTF;
+            const totalCorrectas = state.mcCorrectas + state.writingCorrectas + state.tfCorrectas;
+
+            const nota = BASE.calcularNota(totalCorrectas, totalPreguntas);
+            const aprobado = BASE.estaAprobado(nota);
+
+            BASE.guardarProgreso(CONFIG.claseNumero, totalCorrectas, totalPreguntas, nota);
+
+            state.evaluado = true;
+            renderAll();
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <h3>📊 Resultados</h3>
+                <div class="score-box">✅ Correctas: ${totalCorrectas} de ${totalPreguntas} (${Math.round((totalCorrectas/totalPreguntas)*100)}%)</div>
+                <div class="score-details">
+                    <div>📌 Múltiple: ${state.mcCorrectas}/${totalMC}</div>
+                    <div>✏️ Escritura: ${state.writingCorrectas}/${totalWriting}</div>
+                    <div>⚖️ V/F: ${state.tfCorrectas}/${totalTF}</div>
+                </div>
+                <div class="grade-box ${aprobado ? 'approved' : 'failed'}">
+                    <strong>${aprobado ? '🎉 APROBADO 🎉' : '📖 REPROBADO 📖'}</strong><br>
+                    NOTA: ${nota}
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn action-btn-primary" id="restartTestBtn">🔄 Reintentar</button>
+                    <button class="action-btn" id="goToClassBtn">📖 Volver a la clase</button>
+                    <button class="action-btn" id="goToCourseBtn">📘 Ir al curso</button>
+                </div>
+            `;
+            resultsDiv.style.display = 'block';
+
+            document.getElementById('restartTestBtn')?.addEventListener('click', resetTest);
+            document.getElementById('goToClassBtn')?.addEventListener('click', () => BASE.irAClase(CONFIG.claseNumero));
+            document.getElementById('goToCourseBtn')?.addEventListener('click', BASE.irAlCurso);
+
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetTest() {
+            state.evaluado = false;
+            document.getElementById('results').style.display = 'none';
+
+            const secciones = CONFIG.secciones;
+            state.preguntasMC = BASE.seleccionarItems(CONFIG.multipleChoice, secciones.multipleChoice.cantidad);
+            state.itemsTF = BASE.seleccionarItems(CONFIG.trueFalse, secciones.trueFalse.cantidad);
+
+            // Seleccionar 12 de cada tipo de nomenclatura
+            const writingStock = BASE.seleccionarItems(CONFIG.writingStock, CANTIDAD_POR_TIPO);
+            const writingSistematica = BASE.seleccionarItems(CONFIG.writingSistematica, CANTIDAD_POR_TIPO);
+            const writingTradicional = BASE.seleccionarItems(CONFIG.writingTradicional, CANTIDAD_POR_TIPO);
+
+            // Combinar y mezclar
+            state.itemsWriting = BASE.mezclarArray([...writingStock, ...writingSistematica, ...writingTradicional]);
+
+            state.mcRespuestas = new Array(state.preguntasMC.length).fill(null);
+            state.writingRespuestas = new Array(state.itemsWriting.length).fill("");
+            state.tfRespuestas = new Array(state.itemsTF.length).fill(null);
+
+            const intentos = BASE.registrarIntento(CONFIG.claseNumero);
+            document.getElementById('intentoInfo').textContent = `🔄 Intento #${intentos}`;
+
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>

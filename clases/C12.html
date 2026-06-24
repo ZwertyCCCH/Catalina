@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Clase 12: Ácido-Base y pH | Química General</title>
+    <link rel="stylesheet" href="../css/slide-style.css">
+</head>
+<body>
+
+<script>
+    window.CLASE_CONFIG = {
+        cursoUrl: '../index.html',
+        ejerciciosUrl: 'ejercicios/E12.html',
+        claseNombre: 'Ácido-Base y pH',
+        claseNumero: 12
+    };
+</script>
+
+<div class="presentation-container">
+    <div class="slides-wrapper">
+        <div class="slides" id="slidesContainer">
+
+            <!-- SLIDE 1: Portada -->
+            <div class="slide">
+                <h1>🧪 Ácido-Base y Escala de pH</h1>
+                <p>Las teorías ácido-base explican el comportamiento de las sustancias que donan o aceptan protones (H⁺). El pH mide la acidez o basicidad de una solución.</p>
+                <div class="info-card">
+                    <strong>📘 En esta clase exploraremos:</strong> Teorías de Arrhenius y Brønsted-Lowry, ácidos y bases fuertes/débiles, par ácido-base conjugado, autoionización del agua, pH y pOH, y cálculos de pH para ácidos y bases fuertes.
+                </div>
+                <div class="img-placeholder">
+                    🖼️ <strong>Escala de pH</strong>
+                    <!-- IMAGEN: https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/PH_scale_2.svg/500px-PH_scale_2.svg.png -->
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Teorías Ácido-Base -->
+            <div class="slide">
+                <h2>📌 Teorías Ácido-Base</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Teoría de Arrhenius</strong>
+                        <ul>
+                            <li><span class="highlight">Ácido:</span> Sustancia que en agua libera <span class="highlight">H⁺</span>.</li>
+                            <li><span class="highlight">Base:</span> Sustancia que en agua libera <span class="highlight">OH⁻</span>.</li>
+                            <li>Ej: HCl → H⁺ + Cl⁻</li>
+                            <li>Ej: NaOH → Na⁺ + OH⁻</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Teoría de Brønsted-Lowry</strong>
+                        <ul>
+                            <li><span class="highlight">Ácido:</span> Sustancia que <span class="highlight">cede</span> H⁺.</li>
+                            <li><span class="highlight">Base:</span> Sustancia que <span class="highlight">acepta</span> H⁺.</li>
+                            <li>Más general que Arrhenius (no requiere agua).</li>
+                            <li>Ej: HCl + H₂O → Cl⁻ + H₃O⁺</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Par ácido-base conjugado</strong>
+                    <ul>
+                        <li>Cuando un ácido pierde H⁺ → se convierte en su <span class="highlight">base conjugada</span>.</li>
+                        <li>Cuando una base captura H⁺ → se convierte en su <span class="highlight">ácido conjugado</span>.</li>
+                        <li>Ej: HCl / Cl⁻ (ácido/base conjugada)</li>
+                        <li>Ej: NH₃ / NH₄⁺ (base/ácido conjugado)</li>
+                    </ul>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Cuál es la base conjugada del ácido acético (CH₃COOH)?</p>
+                    <p><strong>Respuesta:</strong> La base conjugada es <strong>CH₃COO⁻</strong> (acetato).</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Autoionización del Agua -->
+            <div class="slide">
+                <h2>💧 Autoionización del Agua</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Concepto</strong>
+                        <ul>
+                            <li>El agua es una sustancia <span class="highlight">anfótera</span> (actúa como ácido y como base).</li>
+                            <li>Reacción de autoionización:</li>
+                            <p style="font-size: 1.1rem; color: #f39c12;">2H₂O ⇌ H₃O⁺ + OH⁻</p>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Producto iónico del agua (Kw)</strong>
+                        <ul>
+                            <li>Kw = <span class="highlight">[H⁺] × [OH⁻]</span></li>
+                            <li>A 25°C: <span class="highlight">Kw = 1.0 × 10⁻¹⁴</span></li>
+                            <li>En agua pura: [H⁺] = [OH⁻] = 10⁻⁷ M</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Clasificación según pH</strong>
+                    <ul>
+                        <li><span class="highlight">Neutra:</span> [H⁺] = [OH⁻] (pH = 7)</li>
+                        <li><span class="highlight">Ácida:</span> [H⁺] > [OH⁻] (pH < 7)</li>
+                        <li><span class="highlight">Básica/Alcalina:</span> [H⁺] < [OH⁻] (pH > 7)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: pH y pOH -->
+            <div class="slide">
+                <h2>📊 pH y pOH</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 pH</strong>
+                        <ul>
+                            <li>Medida de <span class="highlight">acidez o basicidad</span>.</li>
+                            <li>Fórmula: <span class="highlight">pH = -log [H⁺]</span></li>
+                            <li>Escala: 0 (muy ácido) a 14 (muy básico).</li>
+                            <li>pH = 7 → neutro (agua pura).</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 pOH</strong>
+                        <ul>
+                            <li>Fórmula: <span class="highlight">pOH = -log [OH⁻]</span></li>
+                            <li>Relación: <span class="highlight">pH + pOH = 14</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Ejemplos</strong>
+                    <ul>
+                        <li>Si [H⁺] = 1.0 × 10⁻⁵ M → pH = -log(10⁻⁵) = <strong>5</strong> → ácida</li>
+                        <li>Si [OH⁻] = 2.5 × 10⁻⁷ M → pOH = 6.60 → pH = 14 - 6.60 = <strong>7.40</strong> → básica</li>
+                        <li>Si pH = 12.6 → [H⁺] = 10⁻¹²·⁶ = 2.5 × 10⁻¹³ M</li>
+                        <li>[OH⁻] = 10⁻¹⁴ / 2.5 × 10⁻¹³ = <strong>0.04 M</strong></li>
+                    </ul>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Cuál es el pH de una solución con [H⁺] = 1.51 × 10⁻⁵ M?</p>
+                    <p><strong>Respuesta:</strong> pH = -log(1.51 × 10⁻⁵) = <strong>4.82</strong> (solución ácida).</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: Ácidos y Bases Fuertes -->
+            <div class="slide">
+                <h2>⚡ Ácidos y Bases Fuertes</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Ácidos Fuertes</strong>
+                        <ul>
+                            <li>Se <span class="highlight">disocian completamente</span> en agua.</li>
+                            <li>Ejemplos: HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄</li>
+                            <li>Reacción: HA → H⁺ + A⁻</li>
+                            <li>Generan bases conjugadas <span class="highlight">débiles</span>.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Bases Fuertes</strong>
+                        <ul>
+                            <li>Se <span class="highlight">disocian completamente</span> en agua.</li>
+                            <li>Ejemplos: NaOH, KOH, Ca(OH)₂, Ba(OH)₂</li>
+                            <li>Reacción: BOH → B⁺ + OH⁻</li>
+                            <li>Generan ácidos conjugados <span class="highlight">débiles</span>.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Ácidos y Bases Débiles</strong>
+                    <ul>
+                        <li>Se disocian <span class="highlight">parcialmente</span> en agua.</li>
+                        <li>Ejemplos ácidos: CH₃COOH (ácido acético), H₂CO₃</li>
+                        <li>Ejemplos bases: NH₃ (amoníaco), CH₃NH₂</li>
+                        <li>Reacción: HA ⇌ H⁺ + A⁻ (equilibrio)</li>
+                    </ul>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Por qué el HCl es un ácido fuerte y el CH₃COOH es un ácido débil?</p>
+                    <p><strong>Respuesta:</strong> El HCl se disocia completamente en agua (100%), mientras que el CH₃COOH solo se disocia parcialmente (aproximadamente 1%), estableciendo un equilibrio entre la forma molecular y los iones.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: Cálculo de pH para Ácidos y Bases Fuertes -->
+            <div class="slide">
+                <h2>📝 Cálculo de pH para Ácidos y Bases Fuertes</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Para un ácido fuerte</strong>
+                        <ol>
+                            <li>Identificar la especie que afecta el pH.</li>
+                            <li>[H⁺] = concentración inicial del ácido.</li>
+                            <li>pH = -log [H⁺]</li>
+                        </ol>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Para una base fuerte</strong>
+                        <ol>
+                            <li>Identificar la especie que afecta el pH.</li>
+                            <li>[OH⁻] = concentración inicial de la base.</li>
+                            <li>pOH = -log [OH⁻]</li>
+                            <li>pH = 14 - pOH</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Ejemplo 1</strong>
+                    <p>¿Cuál es el pH de una solución de NaOH 0.2 M?</p>
+                    <ul>
+                        <li>NaOH → Na⁺ + OH⁻ (disociación completa)</li>
+                        <li>[OH⁻] = 0.2 M</li>
+                        <li>pOH = -log(0.2) = 0.70</li>
+                        <li style="color: #f39c12;">pH = 14 - 0.70 = <strong>13.30</strong></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Ejemplo 2</strong>
+                    <p>¿Cuál es el pH de una solución de Ca(OH)₂ 0.25 M?</p>
+                    <ul>
+                        <li>Ca(OH)₂ → Ca²⁺ + 2OH⁻ (disociación completa)</li>
+                        <li>[OH⁻] = 2 × 0.25 = 0.5 M</li>
+                        <li>pOH = -log(0.5) = 0.30</li>
+                        <li style="color: #f39c12;">pH = 14 - 0.30 = <strong>13.70</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: Resumen -->
+            <div class="slide">
+                <h2>📊 Resumen de Fórmulas</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <tr><th>Concepto</th><th>Fórmula</th><th>Observación</th></tr>
+                        <tr><td><strong>pH</strong></td><td>pH = -log [H⁺]</td><td>Medida de acidez/basicidad</td></tr>
+                        <tr><td><strong>pOH</strong></td><td>pOH = -log [OH⁻]</td><td>Medida de basicidad</td></tr>
+                        <tr><td><strong>Relación pH y pOH</strong></td><td>pH + pOH = 14</td><td>A 25°C</td></tr>
+                        <tr><td><strong>[H⁺] desde pH</strong></td><td>[H⁺] = 10⁻ᵖᴴ</td><td>Concentración de H⁺</td></tr>
+                        <tr><td><strong>[OH⁻] desde pOH</strong></td><td>[OH⁻] = 10⁻ᵖᴼᴴ</td><td>Concentración de OH⁻</td></tr>
+                        <tr><td><strong>Ácido fuerte</strong></td><td>pH = -log [ácido]</td><td>Disociación completa</td></tr>
+                        <tr><td><strong>Base fuerte</strong></td><td>pH = 14 + log [base]</td><td>Disociación completa</td></tr>
+                    </table>
+                </div>
+                <div class="info-card">
+                    <strong>📘 Recuerda:</strong> El pH es una escala logarítmica, por lo que un cambio de 1 unidad en pH representa un cambio de 10 veces en la concentración de H⁺.
+                </div>
+                <p style="margin-top: 1rem; text-align: center;">📚 <strong>Fin de la clase</strong> — Practica con los ejercicios.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <div class="btn-group">
+            <button class="btn-footer" id="goToCourseBtn">📘 Ir al curso</button>
+            <button class="btn-footer" id="goToExercisesBtn">✍️ Ejercicios</button>
+        </div>
+        <div class="slide-counter" id="slideCounter">Slide 1 / 7</div>
+    </div>
+
+    <div class="nav-arrow nav-left" id="prevSlide">❮</div>
+    <div class="nav-arrow nav-right" id="nextSlide">❯</div>
+</div>
+
+<script src="../js/slide-script.js"></script>
+</body>
+</html>

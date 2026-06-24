@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Clase 7: Química Orgánica I | Química General</title>
+    <link rel="stylesheet" href="../../css/exercise-style.css">
+    
+    <!-- ===== RDKit CDN ===== -->
+    <script src="https://unpkg.com/@rdkit/rdkit/dist/RDKit_minimal.js"></script>
+</head>
+<body>
+
+<div class="exercise-container">
+    <div class="exercise-header">
+        <h1>📝 Ejercicios: Química Orgánica I - Hidrocarburos</h1>
+        <div class="subtitle">Clase 7 · Química General</div>
+    </div>
+
+    <div class="info-bar" id="infoBar">
+        <div>📋 <strong>Secciones:</strong> Selección Múltiple (15) + Relación (10) + Escritura (10)</div>
+        <div>✅ Exigencia: 60% | Nota máxima: 7.0</div>
+        <div id="intentoInfo">🔄 Intento #1</div>
+    </div>
+
+    <div id="examContent">
+        <!-- SECCIÓN 1: SELECCIÓN MÚLTIPLE -->
+        <div class="section">
+            <div class="section-title">📌 I. Selección Múltiple</div>
+            <p>Selecciona la opción correcta para cada pregunta.</p>
+            <div id="multipleChoice"></div>
+        </div>
+
+        <!-- SECCIÓN 2: RELACIÓN DE COLUMNAS -->
+        <div class="section">
+            <div class="section-title">🔗 II. Relación de Columnas</div>
+            <p>Relaciona la estructura con su nombre IUPAC o tipo de hidrocarburo.</p>
+            <div id="matchExercise"></div>
+        </div>
+
+        <!-- SECCIÓN 3: ESCRIBIR NOMBRES IUPAC -->
+        <div class="section">
+            <div class="section-title">✏️ III. Escribir Nombres IUPAC</div>
+            <p>Observa la estructura y escribe el nombre IUPAC del hidrocarburo.</p>
+            <div id="writingExercise"></div>
+        </div>
+
+        <button class="btn-evaluate" id="evaluateBtn">✅ Evaluar respuestas</button>
+    </div>
+
+    <div id="results" class="results"></div>
+    <div class="footer">Química General · Clase 7: Química Orgánica I</div>
+</div>
+
+<script src="../../js/exercise-base.js"></script>
+<script src="../../js/exercise-multiple.js"></script>
+<script src="../../js/exercise-match.js"></script>
+<script src="../../js/exercise-writing.js"></script>
+<script src="config/E7-config.js"></script>
+
+<script>
+    // Inicializar RDKit
+    window.__rdkitPromise = window.initRDKitModule().then(function(instance) {
+        window.RDKitModule = instance;
+    });
+
+    (function() {
+        'use strict';
+
+        const BASE = window.EjercicioBase;
+        const CONFIG = window.E7Config;
+
+        let state = {
+            evaluado: false,
+            mcRespuestas: [],
+            matchRespuestas: [],
+            writingRespuestas: [],
+            preguntasMC: [],
+            itemsMatch: [],
+            itemsWriting: [],
+            mcCorrectas: 0,
+            matchCorrectas: 0,
+            writingCorrectas: 0
+        };
+
+        // === FUNCIÓN PARA RENDERIZAR UNA MOLÉCULA CON RDKit ===
+        function renderizarMoleculaRDKit(smiles, containerId, width, height) {
+            return new Promise((resolve) => {
+                try {
+                    if (typeof window.RDKitModule === 'undefined' || !window.RDKitModule) {
+                        console.warn('RDKit no disponible');
+                        const container = document.getElementById(containerId);
+                        if (container) {
+                            container.innerHTML = `<div style="color: #b0c4de; font-size: 0.9rem; text-align: center; padding: 20px;">
+                                SMILES: ${smiles}
+                            </div>`;
+                        }
+                        resolve(false);
+                        return;
+                    }
+
+                    const mol = window.RDKitModule.get_mol(smiles);
+                    if (!mol) {
+                        console.warn('No se pudo parsear SMILES:', smiles);
+                        const container = document.getElementById(containerId);
+                        if (container) {
+                            container.innerHTML = `<div style="color: #e74c3c; font-size: 0.9rem; text-align: center; padding: 20px;">
+                                Error al dibujar: ${smiles}
+                            </div>`;
+                        }
+                        resolve(false);
+                        return;
+                    }
+
+                    const svg = mol.get_svg(width || 200, height || 150);
+                    mol.delete();
+
+                    const container = document.getElementById(containerId);
+                    if (container) {
+                        container.innerHTML = svg;
+                    }
+
+                    resolve(true);
+                } catch (e) {
+                    console.error('Error renderizando molécula:', e, 'SMILES:', smiles);
+                    const container = document.getElementById(containerId);
+                    if (container) {
+                        container.innerHTML = `<div style="color: #e74c3c; font-size: 0.9rem; text-align: center; padding: 20px;">
+                            Error: ${smiles}
+                        </div>`;
+                    }
+                    resolve(false);
+                }
+            });
+        }
+
+        // === RENDERIZAR SECCIÓN DE ESCRITURA ===
+        function renderWriting() {
+            const container = document.getElementById('writingExercise');
+            if (!container) return;
+
+            let html = '<div class="writing-wrapper">';
+            
+            state.itemsWriting.forEach((item, idx) => {
+                const molId = `mol_${idx}_${Date.now()}`;
+                const valorRespuesta = (state.writingRespuestas && state.writingRespuestas[idx]) ? state.writingRespuestas[idx] : '';
+                const isCorrect = state.evaluado && state.writingRespuestas && 
+                                  valorRespuesta.toLowerCase() === item.correct.toLowerCase();
+
+                // Determinar clase para el contenedor de la molécula
+                let molContainerClass = 'molecule-container';
+                if (state.evaluado) {
+                    molContainerClass += isCorrect ? ' mol-correcta' : ' mol-incorrecta';
+                }
+
+                html += `<div class="writing-item">`;
+                html += `<p><strong>${idx + 1}.</strong> ${item.prompt}</p>`;
+                html += `<div id="${molId}" class="${molContainerClass}" style="display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px; margin: 8px 0; min-height: 120px;">
+                    <div style="color: #b0c4de; font-size: 0.9rem; text-align: center; padding: 10px;">
+                        Cargando estructura...
+                    </div>
+                </div>`;
+
+                if (state.evaluado) {
+                    // Modo evaluado: mostrar solo el resultado
+                    html += `<div class="${isCorrect ? 'writing-correct' : 'writing-incorrect'}">
+                        <strong>Tu respuesta:</strong> ${valorRespuesta || 'No respondido'}
+                        ${!isCorrect ? `<div style="font-size:0.8rem; color:#f39c12; margin-top:4px;">Correcto: ${item.correct}</div>` : ''}
+                        <span style="font-size:0.8rem; margin-left:10px;">${isCorrect ? '✅' : '❌'}</span>
+                    </div>`;
+                } else {
+                    // Modo normal: mostrar input
+                    html += `<input type="text" class="writing-input" data-idx="${idx}" value="${valorRespuesta}" placeholder="Escribe el nombre IUPAC...">`;
+                }
+
+                html += `</div>`;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+
+            // Renderizar todas las moléculas con RDKit
+            const promises = [];
+            state.itemsWriting.forEach((item, idx) => {
+                const molId = `mol_${idx}_${Date.now()}`;
+                // Buscar el contenedor por el ID (el timestamp puede variar, usamos el índice)
+                const containerActual = document.querySelector(`.writing-item:nth-child(${idx + 1}) .molecule-container`);
+                if (containerActual && containerActual.id) {
+                    promises.push(renderizarMoleculaRDKit(item.smiles, containerActual.id, 200, 150));
+                }
+            });
+
+            // También buscar por el patrón de ID si falla lo anterior
+            setTimeout(() => {
+                const contenedores = document.querySelectorAll('.molecule-container');
+                contenedores.forEach((container, index) => {
+                    if (index < state.itemsWriting.length) {
+                        const item = state.itemsWriting[index];
+                        if (item && item.smiles) {
+                            renderizarMoleculaRDKit(item.smiles, container.id, 200, 150);
+                        }
+                    }
+                });
+            }, 100);
+
+            // Event listeners para inputs (solo si no está evaluado)
+            if (!state.evaluado) {
+                container.querySelectorAll('.writing-input').forEach(input => {
+                    input.addEventListener('input', function() {
+                        const idx = parseInt(this.dataset.idx);
+                        if (state.writingRespuestas) {
+                            state.writingRespuestas[idx] = this.value.trim();
+                        }
+                    });
+                    input.addEventListener('change', function() {
+                        const idx = parseInt(this.dataset.idx);
+                        if (state.writingRespuestas) {
+                            state.writingRespuestas[idx] = this.value.trim();
+                        }
+                    });
+                });
+            }
+        }
+
+        // === FUNCIONES PRINCIPALES ===
+        function init() {
+            const secciones = CONFIG.secciones;
+            state.preguntasMC = BASE.seleccionarItems(CONFIG.multipleChoice, secciones.multipleChoice.cantidad);
+            state.itemsMatch = BASE.seleccionarItems(CONFIG.match, secciones.match.cantidad);
+            state.itemsWriting = BASE.seleccionarItems(CONFIG.writing, secciones.writing.cantidad);
+
+            state.mcRespuestas = new Array(state.preguntasMC.length).fill(null);
+            state.matchRespuestas = new Array(state.itemsMatch.length).fill("");
+            state.writingRespuestas = new Array(state.itemsWriting.length).fill("");
+
+            const intentos = BASE.registrarIntento(CONFIG.claseNumero);
+            document.getElementById('intentoInfo').textContent = `🔄 Intento #${intentos}`;
+
+            renderAll();
+            document.getElementById('evaluateBtn').addEventListener('click', evaluateAll);
+        }
+
+        function renderAll() {
+            MultipleChoice.renderizar('multipleChoice', state.preguntasMC, state.mcRespuestas, state.evaluado);
+
+            const todasOpciones = [...new Set(state.itemsMatch.map(i => i.correct))];
+            MatchExercise.renderizar('matchExercise', state.itemsMatch, todasOpciones, state.matchRespuestas, state.evaluado);
+
+            renderWriting();
+        }
+
+        function evaluateAll() {
+            if (!state.evaluado) {
+                state.mcRespuestas = MultipleChoice.obtenerRespuestas('multipleChoice', state.preguntasMC.length);
+                state.matchRespuestas = MatchExercise.obtenerRespuestas('matchExercise', state.itemsMatch.length);
+                
+                // Recolectar respuestas de writing
+                const inputs = document.querySelectorAll('#writingExercise .writing-input');
+                inputs.forEach(input => {
+                    const idx = parseInt(input.dataset.idx);
+                    if (state.writingRespuestas) {
+                        state.writingRespuestas[idx] = input.value.trim();
+                    }
+                });
+            }
+
+            state.mcCorrectas = MultipleChoice.evaluar(state.preguntasMC, state.mcRespuestas);
+            state.matchCorrectas = MatchExercise.evaluar(state.itemsMatch, state.matchRespuestas);
+            state.writingCorrectas = WritingExercise.evaluar(state.itemsWriting, state.writingRespuestas, false);
+
+            const totalMC = state.preguntasMC.length;
+            const totalMatch = state.itemsMatch.length;
+            const totalWriting = state.itemsWriting.length;
+            const totalPreguntas = totalMC + totalMatch + totalWriting;
+            const totalCorrectas = state.mcCorrectas + state.matchCorrectas + state.writingCorrectas;
+
+            const nota = BASE.calcularNota(totalCorrectas, totalPreguntas);
+            const aprobado = BASE.estaAprobado(nota);
+
+            BASE.guardarProgreso(CONFIG.claseNumero, totalCorrectas, totalPreguntas, nota);
+
+            state.evaluado = true;
+            renderAll();
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <h3>📊 Resultados</h3>
+                <div class="score-box">✅ Correctas: ${totalCorrectas} de ${totalPreguntas} (${Math.round((totalCorrectas/totalPreguntas)*100)}%)</div>
+                <div class="score-details">
+                    <div>📌 Múltiple: ${state.mcCorrectas}/${totalMC}</div>
+                    <div>🔗 Relación: ${state.matchCorrectas}/${totalMatch}</div>
+                    <div>✏️ Escritura: ${state.writingCorrectas}/${totalWriting}</div>
+                </div>
+                <div class="grade-box ${aprobado ? 'approved' : 'failed'}">
+                    <strong>${aprobado ? '🎉 APROBADO 🎉' : '📖 REPROBADO 📖'}</strong><br>
+                    NOTA: ${nota}
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn action-btn-primary" id="restartTestBtn">🔄 Reintentar</button>
+                    <button class="action-btn" id="goToClassBtn">📖 Volver a la clase</button>
+                    <button class="action-btn" id="goToCourseBtn">📘 Ir al curso</button>
+                </div>
+            `;
+            resultsDiv.style.display = 'block';
+
+            document.getElementById('restartTestBtn')?.addEventListener('click', resetTest);
+            document.getElementById('goToClassBtn')?.addEventListener('click', () => BASE.irAClase(CONFIG.claseNumero));
+            document.getElementById('goToCourseBtn')?.addEventListener('click', BASE.irAlCurso);
+
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetTest() {
+            state.evaluado = false;
+            document.getElementById('results').style.display = 'none';
+
+            const secciones = CONFIG.secciones;
+            state.preguntasMC = BASE.seleccionarItems(CONFIG.multipleChoice, secciones.multipleChoice.cantidad);
+            state.itemsMatch = BASE.seleccionarItems(CONFIG.match, secciones.match.cantidad);
+            state.itemsWriting = BASE.seleccionarItems(CONFIG.writing, secciones.writing.cantidad);
+
+            state.mcRespuestas = new Array(state.preguntasMC.length).fill(null);
+            state.matchRespuestas = new Array(state.itemsMatch.length).fill("");
+            state.writingRespuestas = new Array(state.itemsWriting.length).fill("");
+
+            const intentos = BASE.registrarIntento(CONFIG.claseNumero);
+            document.getElementById('intentoInfo').textContent = `🔄 Intento #${intentos}`;
+
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Esperar a que RDKit esté disponible
+        function esperarRDKit() {
+            return window.__rdkitPromise || Promise.resolve(false);
+        }
+
+        // Iniciar después de cargar RDKit
+        async function iniciar() {
+            await esperarRDKit();
+            // Esperar un poco más para asegurar que RDKit está completamente listo
+            setTimeout(() => {
+                init();
+            }, 300);
+        }
+
+        iniciar();
+    })();
+</script>
+
+<!-- ===== ESTILOS ADICIONALES PARA MOLÉCULAS ===== -->
+<style>
+    .molecule-container svg {
+        max-width: 100%;
+        height: auto;
+    }
+    .mol-correcta {
+        border: 2px solid rgba(46, 204, 113, 0.3);
+        border-radius: 8px;
+        background: rgba(46, 204, 113, 0.05);
+    }
+    .mol-incorrecta {
+        border: 2px solid rgba(231, 76, 60, 0.3);
+        border-radius: 8px;
+        background: rgba(231, 76, 60, 0.05);
+    }
+</style>
+</body>
+</html>

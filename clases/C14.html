@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Clase 14: Soluciones Amortiguadoras | Química General</title>
+    <link rel="stylesheet" href="../css/slide-style.css">
+</head>
+<body>
+
+<script>
+    window.CLASE_CONFIG = {
+        cursoUrl: '../index.html',
+        ejerciciosUrl: 'ejercicios/E14.html',
+        claseNombre: 'Soluciones Amortiguadoras (Buffer)',
+        claseNumero: 14
+    };
+</script>
+
+<div class="presentation-container">
+    <div class="slides-wrapper">
+        <div class="slides" id="slidesContainer">
+
+            <!-- SLIDE 1: Portada -->
+            <div class="slide">
+                <h1>🧪 Soluciones Amortiguadoras (Buffer)</h1>
+                <p>Las soluciones amortiguadoras o buffers mantienen el pH constante frente a pequeñas adiciones de ácidos o bases. Son fundamentales en sistemas biológicos.</p>
+                <div class="info-card">
+                    <strong>📘 En esta clase exploraremos:</strong> Concepto de solución amortiguadora, composición (ácido débil + base conjugada), ecuación de Henderson-Hasselbalch, aplicaciones biológicas (sangre, fluidos corporales), y cálculos de pH de buffers.
+                </div>
+                <div class="img-placeholder">
+                    🖼️ <strong>Sistema buffer en la sangre</strong>
+                    <!-- IMAGEN: https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Bicarbonate_buffer_system.svg/500px-Bicarbonate_buffer_system.svg.png -->
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Concepto de Buffer -->
+            <div class="slide">
+                <h2>📌 Soluciones Amortiguadoras</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Definición</strong>
+                        <ul>
+                            <li>Soluciones que <span class="highlight">mantienen estable</span> el pH.</li>
+                            <li>Resisten cambios de pH al añadir <span class="highlight">pequeñas cantidades</span> de ácido o base.</li>
+                            <li>Están formadas por un <span class="highlight">ácido débil</span> y su <span class="highlight">base conjugada</span> (o una base débil y su ácido conjugado).</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Composición</strong>
+                        <ul>
+                            <li>Ácido débil + Sal de su base conjugada</li>
+                            <li>Ejemplo: <span class="highlight">CH₃COOH / CH₃COONa</span></li>
+                            <li>Ejemplo: <span class="highlight">NH₃ / NH₄Cl</span></li>
+                            <li>Ejemplo: <span class="highlight">H₂CO₃ / NaHCO₃</span> (sistema buffer de la sangre)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Principio de acción</strong>
+                    <ul>
+                        <li>Si se añade <span class="highlight">ácido</span> (H⁺), la base conjugada lo <span class="highlight">neutraliza</span>.</li>
+                        <li>Si se añade <span class="highlight">base</span> (OH⁻), el ácido débil lo <span class="highlight">neutraliza</span>.</li>
+                        <li>El pH se mantiene en un rango estrecho.</li>
+                    </ul>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Qué componentes debe tener un buffer?</p>
+                    <p><strong>Respuesta:</strong> Un buffer debe tener un ácido débil y su base conjugada (o una base débil y su ácido conjugado) en concentraciones relativamente altas y en proporciones similares.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Sistema Buffer de la Sangre -->
+            <div class="slide">
+                <h2>🩸 Sistema Buffer de la Sangre</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Importancia</strong>
+                        <ul>
+                            <li>La sangre mantiene un pH <span class="highlight">entre 7.35 y 7.45</span>.</li>
+                            <li>Es fundamental para el funcionamiento de <span class="highlight">enzimas</span>.</li>
+                            <li>El sistema buffer principal es el <span class="highlight">ácido carbónico/bicarbonato</span>.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Reacción</strong>
+                        <p style="font-size: 1.1rem; color: #f39c12;">CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻</p>
+                        <ul>
+                            <li>Ácido débil: <span class="highlight">H₂CO₃</span> (ácido carbónico)</li>
+                            <li>Base conjugada: <span class="highlight">HCO₃⁻</span> (bicarbonato)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Mecanismo</strong>
+                    <ul>
+                        <li>Durante el ejercicio físico se produce <span class="highlight">ácido láctico</span>.</li>
+                        <li>El bicarbonato (HCO₃⁻) neutraliza el H⁺:</li>
+                        <p style="font-size: 1.1rem; color: #f39c12;">H⁺ + HCO₃⁻ → H₂CO₃ → CO₂ + H₂O</p>
+                        <li>El CO₂ es <span class="highlight">eliminado por los pulmones</span>.</li>
+                        <li>El pH se mantiene en el rango normal.</li>
+                    </ul>
+                </div>
+                <div class="img-placeholder">
+                    🖼️ <strong>Sistema buffer bicarbonato en la sangre</strong>
+                    <!-- IMAGEN: https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Bicarbonate_buffer_system.svg/500px-Bicarbonate_buffer_system.svg.png -->
+                </div>
+            </div>
+
+            <!-- SLIDE 4: Ecuación de Henderson-Hasselbalch -->
+            <div class="slide">
+                <h2>📐 Ecuación de Henderson-Hasselbalch</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Fórmula</strong>
+                        <p style="font-size: 1.2rem; color: #f39c12;">pH = pKa + log ([A⁻] / [HA])</p>
+                        <ul>
+                            <li>pKa = -log Ka (constante de acidez)</li>
+                            <li>[A⁻] = concentración de la base conjugada</li>
+                            <li>[HA] = concentración del ácido débil</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Interpretación</strong>
+                        <ul>
+                            <li>Cuando [A⁻] = [HA] → <span class="highlight">pH = pKa</span></li>
+                            <li>El buffer es más efectivo cuando pH ≈ pKa (±1 unidad).</li>
+                            <li>Permite calcular el pH de un buffer.</li>
+                            <li>Permite calcular la proporción de ácido y base conjugada.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Para qué sirve la ecuación de Henderson-Hasselbalch?</p>
+                    <p><strong>Respuesta:</strong> Sirve para calcular el pH de una solución amortiguadora a partir de las concentraciones del ácido débil y su base conjugada, y el pKa del ácido.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: Ejemplo de Cálculo de Buffer -->
+            <div class="slide">
+                <h2>📝 Ejemplo de Cálculo de Buffer</h2>
+                <div class="info-card">
+                    <strong>📌 Problema</strong>
+                    <p>Considerando los siguientes equilibrios ácido-base, ¿cuál es la proporción de base conjugada y ácido para preparar un buffer a pH 7.4?</p>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Datos</strong>
+                    <ul>
+                        <li>Ácido: H₂CO₃ (pKa = 6.35)</li>
+                        <li>Base conjugada: HCO₃⁻</li>
+                        <li>pH deseado: 7.4</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Cálculo</strong>
+                    <ul>
+                        <li style="font-size: 1.1rem; color: #f39c12;">pH = pKa + log ([HCO₃⁻] / [H₂CO₃])</li>
+                        <li>7.4 = 6.35 + log ([HCO₃⁻] / [H₂CO₃])</li>
+                        <li>log ([HCO₃⁻] / [H₂CO₃]) = 7.4 - 6.35 = 1.05</li>
+                        <li>[HCO₃⁻] / [H₂CO₃] = 10¹·⁰⁵ = <strong>11.2</strong></li>
+                        <li style="color: #f39c12;">Proporción: <strong>11.2 : 1</strong> (HCO₃⁻ : H₂CO₃)</li>
+                    </ul>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Qué proporción de ácido y base conjugada se necesita para un buffer con pH = pKa?</p>
+                    <p><strong>Respuesta:</strong> Cuando pH = pKa, log ([A⁻]/[HA]) = 0, por lo que [A⁻] = [HA]. La proporción es <strong>1:1</strong>.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: Aplicaciones de los Buffers -->
+            <div class="slide">
+                <h2>🏥 Aplicaciones de los Buffers</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Sistemas Biológicos</strong>
+                        <ul>
+                            <li><span class="highlight">Sangre</span>: buffer bicarbonato (pH 7.35-7.45)</li>
+                            <li><span class="highlight">Líquido intracelular</span>: buffer fosfato</li>
+                            <li><span class="highlight">Lágrimas</span>: pH ~7.4</li>
+                            <li><span class="highlight">Jugo gástrico</span>: pH 1.5-3.5 (ácido clorhídrico)</li>
+                            <li><span class="highlight">Orina</span>: pH 4.6-8.0</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Aplicaciones Clínicas</strong>
+                        <ul>
+                            <li>Mantenimiento del pH en <span class="highlight">soluciones intravenosas</span>.</li>
+                            <li>Medios de cultivo para <span class="highlight">microorganismos</span>.</li>
+                            <li>Soluciones para <span class="highlight">diálisis</span>.</li>
+                            <li>Control de pH en <span class="highlight">medicamentos</span>.</li>
+                            <li>En <span class="highlight">análisis clínicos</span> (pruebas de laboratorio).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="img-placeholder">
+                    🖼️ <strong>Buffers en sistemas biológicos</strong>
+                    <!-- IMAGEN: Diferentes fluidos corporales y sus pH -->
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta integradora:</strong> ¿Por qué es importante mantener el pH de la sangre en un rango tan estrecho (7.35-7.45)?</p>
+                    <p><strong>Respuesta:</strong> Las enzimas y proteínas del cuerpo funcionan de manera óptima en este rango de pH. Desviaciones (acidosis o alcalosis) pueden desnaturalizar proteínas, alterar el transporte de oxígeno y afectar el funcionamiento de órganos vitales.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: Resumen -->
+            <div class="slide">
+                <h2>📊 Resumen de Buffers</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <tr><th>Concepto</th><th>Definición</th><th>Ejemplo</th></tr>
+                        <tr><td><strong>Buffer</strong></td><td>Mantiene pH constante</td><td>CH₃COOH/CH₃COONa</td></tr>
+                        <tr><td><strong>Ácido débil</strong></td><td>Neutraliza OH⁻</td><td>CH₃COOH, H₂CO₃</td></tr>
+                        <tr><td><strong>Base conjugada</strong></td><td>Neutraliza H⁺</td><td>CH₃COO⁻, HCO₃⁻</td></tr>
+                        <tr><td><strong>Ecuación HH</strong></td><td>pH = pKa + log([A⁻]/[HA])</td><td>Calcula pH del buffer</td></tr>
+                        <tr><td><strong>Rango óptimo</strong></td><td>pH = pKa ± 1</td><td>Máxima capacidad buffer</td></tr>
+                        <tr><td><strong>Buffer sanguíneo</strong></td><td>H₂CO₃/HCO₃⁻</td><td>pH 7.35-7.45</td></tr>
+                    </table>
+                </div>
+                <div class="info-card">
+                    <strong>📘 Conclusión:</strong> Los buffers son fundamentales en química y biología porque mantienen el pH en rangos compatibles con la vida. La ecuación de Henderson-Hasselbalch permite diseñar buffers con pH específico.
+                </div>
+                <p style="margin-top: 1rem; text-align: center;">📚 <strong>Fin de la clase</strong> — Practica con los ejercicios.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <div class="btn-group">
+            <button class="btn-footer" id="goToCourseBtn">📘 Ir al curso</button>
+            <button class="btn-footer" id="goToExercisesBtn">✍️ Ejercicios</button>
+        </div>
+        <div class="slide-counter" id="slideCounter">Slide 1 / 7</div>
+    </div>
+
+    <div class="nav-arrow nav-left" id="prevSlide">❮</div>
+    <div class="nav-arrow nav-right" id="nextSlide">❯</div>
+</div>
+
+<script src="../js/slide-script.js"></script>
+</body>
+</html>

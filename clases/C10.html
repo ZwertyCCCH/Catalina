@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Clase 10: Estequiometría | Química General</title>
+    <link rel="stylesheet" href="../css/slide-style.css">
+</head>
+<body>
+
+<script>
+    window.CLASE_CONFIG = {
+        cursoUrl: '../index.html',
+        ejerciciosUrl: 'ejercicios/E10.html',
+        claseNombre: 'Estequiometría',
+        claseNumero: 10
+    };
+</script>
+
+<div class="presentation-container">
+    <div class="slides-wrapper">
+        <div class="slides" id="slidesContainer">
+
+            <!-- SLIDE 1: Portada -->
+            <div class="slide">
+                <h1>⚖️ Estequiometría</h1>
+                <p>La estequiometría es el área de la química que calcula las relaciones cuantitativas entre reactivos y productos en una reacción química.</p>
+                <div class="info-card">
+                    <strong>📘 En esta clase exploraremos:</strong> Ecuaciones químicas, balance de ecuaciones (tanteo y algebraico), reactivo limitante y en exceso, rendimiento teórico, real y porcentual, y cálculos estequiométricos.
+                </div>
+                <div class="img-placeholder">
+                    🖼️ <strong>Reacción química: reactivos → productos</strong>
+                    <!-- IMAGEN: Esquema de reactivos y productos -->
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Ecuaciones Químicas -->
+            <div class="slide">
+                <h2>📝 Ecuaciones Químicas</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Estructura</strong>
+                        <ul>
+                            <li>Reactivos a la <span class="highlight">izquierda</span> de la flecha.</li>
+                            <li>Productos a la <span class="highlight">derecha</span> de la flecha.</li>
+                            <li>Flecha indica la <span class="highlight">dirección</span> de la reacción.</li>
+                        </ul>
+                        <p style="font-size: 1.1rem; color: #f39c12;">N₂ + 3H₂ → 2NH₃</p>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Tipos de Reacciones</strong>
+                        <ul>
+                            <li><span class="highlight">Irreversible:</span> Reactivos → Productos</li>
+                            <li><span class="highlight">Reversible:</span> Reactivos ↔ Productos</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Interpretación</strong>
+                    <p>2H₂ + O₂ → 2H₂O</p>
+                    <ul>
+                        <li>2 moléculas de H₂ + 1 molécula de O₂ → 2 moléculas de H₂O</li>
+                        <li>2 moles de H₂ + 1 mol de O₂ → 2 moles de H₂O</li>
+                    </ul>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Qué información proporciona una ecuación química balanceada?</p>
+                    <p><strong>Respuesta:</strong> Proporciona las proporciones molares entre reactivos y productos, permitiendo calcular las cantidades de sustancias que reaccionan y se producen.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Balance de Ecuaciones -->
+            <div class="slide">
+                <h2>⚖️ Balance de Ecuaciones</h2>
+                <p>El balance de ecuaciones debe obedecer la <span class="highlight">ley de conservación de la materia</span>: el número de átomos de cada elemento debe ser igual en ambos lados de la ecuación.</p>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Método del Tanteo</strong>
+                        <ul>
+                            <li>Se basa en <span class="highlight">ensayo y error</span>.</li>
+                            <li>Se ajustan los coeficientes estequiométricos.</li>
+                            <li>Ejemplo: Fe₂O₃ + H₂O → Fe(OH)₃</li>
+                            <li style="color: #f39c12;">Fe₂O₃ + 3H₂O → 2Fe(OH)₃</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Método Algebraico</strong>
+                        <ul>
+                            <li>Sistema de <span class="highlight">ecuaciones matemáticas</span>.</li>
+                            <li>Asignar variables a los coeficientes.</li>
+                            <li>Ejemplo: C₈H₁₈ + O₂ → CO₂ + H₂O</li>
+                            <li style="color: #f39c12;">2C₈H₁₈ + 25O₂ → 16CO₂ + 18H₂O</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Cuál es la ley fundamental que se debe cumplir al balancear una ecuación química?</p>
+                    <p><strong>Respuesta:</strong> La <strong>ley de conservación de la materia</strong>, que establece que la materia no se crea ni se destruye, solo se transforma. Por lo tanto, el número de átomos de cada elemento debe ser el mismo en reactivos y productos.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: Reactivo Limitante -->
+            <div class="slide">
+                <h2>📌 Reactivo Limitante</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Definición</strong>
+                        <ul>
+                            <li>Es el reactivo que se <span class="highlight">consume completamente</span> en una reacción.</li>
+                            <li>Determina la <span class="highlight">cantidad máxima</span> de producto que se puede obtener.</li>
+                            <li>Los otros reactivos están en <span class="highlight">exceso</span>.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Ejemplo</strong>
+                        <p>Supongamos una reacción con 6 moléculas de A y 12 de B:</p>
+                        <p style="font-size: 1.1rem; color: #f39c12;">A + 2B → AB₂</p>
+                        <ul>
+                            <li>Se necesitan 6 moléculas de A y 12 de B.</li>
+                            <li>Ambos reactivos se consumen completamente.</li>
+                            <li>Reactivo limitante: <span class="highlight">A y B (no hay exceso)</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Pasos para identificar el reactivo limitante</strong>
+                    <ol>
+                        <li>Calcular los moles de cada reactivo.</li>
+                        <li>Dividir los moles entre su coeficiente estequiométrico.</li>
+                        <li>El menor cociente corresponde al <span class="highlight">reactivo limitante</span>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: Rendimiento de una Reacción -->
+            <div class="slide">
+                <h2>📊 Rendimiento de una Reacción</h2>
+                <div class="grid-3">
+                    <div class="info-card">
+                        <strong>📌 Rendimiento Teórico</strong>
+                        <ul>
+                            <li>Cantidad de producto que se <span class="highlight">obtendría</span> si todo el reactivo limitante reaccionara.</li>
+                            <li>Es el <span class="highlight">máximo posible</span>.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Rendimiento Real</strong>
+                        <ul>
+                            <li>Cantidad de producto <span class="highlight">realmente obtenida</span> en el laboratorio.</li>
+                            <li>Generalmente <span class="highlight">menor</span> que el teórico.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Rendimiento Porcentual</strong>
+                        <ul>
+                            <li>Relación entre el rendimiento real y el teórico.</li>
+                            <li>Fórmula: <span class="highlight">%R = (Rᵣₑₐₗ / Rₜₑₒᵣᵢₖₒ) × 100</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Ejemplo</strong>
+                    <p>Si el rendimiento teórico es de 4 perritos calientes pero solo se obtienen 3:</p>
+                    <p style="font-size: 1.1rem; color: #f39c12;">%R = (3 / 4) × 100 = <strong>75%</strong></p>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Por qué el rendimiento real suele ser menor que el teórico?</p>
+                    <p><strong>Respuesta:</strong> Porque pueden ocurrir pérdidas durante la purificación, reacciones secundarias indeseadas, o que la reacción no sea completa debido a condiciones experimentales no ideales.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: Ejemplo Completo -->
+            <div class="slide">
+                <h2>📝 Ejemplo: Estequiometría</h2>
+                <div class="info-card">
+                    <strong>📌 Problema</strong>
+                    <p>El butano (C₄H₁₀) se combina con oxígeno (O₂) para formar CO₂ y H₂O. Si haces reaccionar 23 g de butano con 96 g de oxígeno, determine:</p>
+                    <ol>
+                        <li>El reactivo limitante.</li>
+                        <li>El rendimiento teórico de CO₂.</li>
+                    </ol>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Ecuación balanceada</strong>
+                    <p style="font-size: 1.1rem; color: #f39c12;">2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O</p>
+                </div>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <strong>📌 Datos</strong>
+                        <ul>
+                            <li>M(C₄H₁₀) = 58 g/mol</li>
+                            <li>M(O₂) = 32 g/mol</li>
+                            <li>M(CO₂) = 44 g/mol</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <strong>📌 Cálculos</strong>
+                        <ul>
+                            <li>n(C₄H₁₀) = 23/58 = <strong>0.397 mol</strong></li>
+                            <li>n(O₂) = 96/32 = <strong>3.0 mol</strong></li>
+                            <li>Relación: 0.397/2 = 0.1985 (C₄H₁₀)</li>
+                            <li>Relación: 3.0/13 = 0.231 (O₂)</li>
+                            <li>Reactivo limitante: <span class="highlight">C₄H₁₀</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <strong>📌 Rendimiento teórico de CO₂</strong>
+                    <ul>
+                        <li>2 mol C₄H₁₀ → 8 mol CO₂</li>
+                        <li>0.397 mol C₄H₁₀ → x mol CO₂</li>
+                        <li>x = 0.397 × 8 / 2 = <strong>1.588 mol CO₂</strong></li>
+                        <li>masa = 1.588 × 44 = <span class="highlight">69.87 g CO₂</span></li>
+                    </ul>
+                </div>
+                <div class="question-sample">
+                    <p>❓ <strong>Pregunta:</strong> ¿Qué masa de CO₂ se produce si la reacción tiene un rendimiento del 85%?</p>
+                    <p><strong>Respuesta:</strong> Rendimiento real = 69.87 × 0.85 = <strong>59.39 g CO₂</strong>.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: Resumen -->
+            <div class="slide">
+                <h2>📊 Resumen de Pasos</h2>
+                <div class="info-card">
+                    <strong>📌 Pasos para resolver problemas estequiométricos</strong>
+                    <ol>
+                        <li>Escribir la ecuación química <span class="highlight">balanceada</span>.</li>
+                        <li>Convertir en <span class="highlight">moles</span> las cantidades conocidas.</li>
+                        <li>Determinar el <span class="highlight">reactivo limitante</span>.</li>
+                        <li>Usar los coeficientes de la ecuación para calcular moles de la incógnita (regla de tres simple).</li>
+                        <li>Convertir los moles de la incógnita en las <span class="highlight">unidades deseadas</span> (gramos, litros, etc.).</li>
+                        <li>Si se pide, calcular el <span class="highlight">rendimiento porcentual</span>.</li>
+                    </ol>
+                </div>
+                <div class="info-card">
+                    <strong>📘 Recuerda:</strong> La estequiometría es fundamental para calcular cantidades en reacciones químicas. Practica con diferentes tipos de problemas para dominar el método.
+                </div>
+                <p style="margin-top: 1rem; text-align: center;">📚 <strong>Fin de la clase</strong> — Practica con los ejercicios.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <div class="btn-group">
+            <button class="btn-footer" id="goToCourseBtn">📘 Ir al curso</button>
+            <button class="btn-footer" id="goToExercisesBtn">✍️ Ejercicios</button>
+        </div>
+        <div class="slide-counter" id="slideCounter">Slide 1 / 7</div>
+    </div>
+
+    <div class="nav-arrow nav-left" id="prevSlide">❮</div>
+    <div class="nav-arrow nav-right" id="nextSlide">❯</div>
+</div>
+
+<script src="../js/slide-script.js"></script>
+</body>
+</html>

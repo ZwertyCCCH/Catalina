@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Clase 3: Configuración Electrónica | Química General</title>
+    <link rel="stylesheet" href="../../css/exercise-style.css">
+    
+    <!-- ===== KATEX CDN ===== -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<div class="exercise-container">
+    <div class="exercise-header">
+        <h1>📝 Ejercicios: Configuración Electrónica y Números Cuánticos</h1>
+        <div class="subtitle">Clase 3 · Química General</div>
+    </div>
+
+    <div class="info-bar" id="infoBar">
+        <div>📋 <strong>Secciones:</strong> Selección Múltiple (7) + Tabla Números Cuánticos (16) + V/F (7)</div>
+        <div>✅ Exigencia: 60% | Nota máxima: 7.0</div>
+        <div id="intentoInfo">🔄 Intento #1</div>
+    </div>
+
+    <div id="examContent">
+        <!-- SECCIÓN 1: SELECCIÓN MÚLTIPLE -->
+        <div class="section">
+            <div class="section-title">📌 I. Selección Múltiple</div>
+            <p>Selecciona la opción correcta para cada pregunta.</p>
+            <div id="multipleChoice"></div>
+        </div>
+
+        <!-- SECCIÓN 2: COMPLETAR TABLA DE NÚMEROS CUÁNTICOS -->
+        <div class="section">
+            <div class="section-title">📊 II. Completar Tabla de Números Cuánticos</div>
+            <p>Completa los números cuánticos (n, l, m<sub>l</sub>, m<sub>s</sub>) del último electrón para cada elemento/ion.</p>
+            <div id="tableExercise"></div>
+        </div>
+
+        <!-- SECCIÓN 3: VERDADERO O FALSO (Configuraciones) -->
+        <div class="section">
+            <div class="section-title">⚖️ III. Verdadero o Falso</div>
+            <p>Determina si la configuración electrónica mostrada es correcta para el elemento indicado.</p>
+            <div id="trueFalse"></div>
+        </div>
+
+        <button class="btn-evaluate" id="evaluateBtn">✅ Evaluar respuestas</button>
+    </div>
+
+    <div id="results" class="results"></div>
+    <div class="footer">Química General · Clase 3: Configuración Electrónica</div>
+</div>
+
+<script src="../../js/exercise-base.js"></script>
+<script src="../../js/exercise-multiple.js"></script>
+<script src="../../js/exercise-tf.js"></script>
+<script src="config/E3-config.js"></script>
+
+<script>
+    (function() {
+        'use strict';
+
+        const BASE = window.EjercicioBase;
+        const CONFIG = window.E3Config;
+
+        // Obtener cantidad de filas de la tabla desde la configuración
+        const CANTIDAD_TABLA = CONFIG.secciones.table.cantidad || 16;
+        const COLUMNAS_TABLA = 4; // n, l, ml, ms
+        const TOTAL_CELDAS_TABLA = CANTIDAD_TABLA * COLUMNAS_TABLA;
+
+        let state = {
+            evaluado: false,
+            mcRespuestas: [],
+            tfRespuestas: [],
+            tableRespuestas: [],
+            preguntasMC: [],
+            itemsTF: [],
+            tableData: [],
+            tableCorrectas: [],
+            mcCorrectas: 0,
+            tfCorrectas: 0,
+            tableCorrectas: 0,
+            celdasCompletadas: 0
+        };
+
+        // === FUNCIÓN PARA GENERAR SÍMBOLO CON KATEX ===
+        function generarSimboloKaTeX(simbolo) {
+            const { elemento, carga } = simbolo;
+            let tex = `\\text{${elemento}}`;
+            if (carga > 0) {
+                tex += `^{${carga}+}`;
+            } else if (carga < 0) {
+                tex += `^{${Math.abs(carga)}-}`;
+            }
+            return tex;
+        }
+
+        // === FUNCIÓN PARA GENERAR SÍMBOLO COMO HTML (FALLBACK) ===
+        function generarSimboloHTML(simbolo) {
+            const { elemento, carga } = simbolo;
+            if (carga > 0) {
+                return `${elemento}<sup>${carga}+</sup>`;
+            } else if (carga < 0) {
+                return `${elemento}<sup>${Math.abs(carga)}-</sup>`;
+            } else {
+                return elemento;
+            }
+        }
+
+        // === FUNCIÓN PARA RENDERIZAR KATEX ===
+        function renderizarKatex(container) {
+            if (typeof renderMathInElement !== 'undefined') {
+                try {
+                    renderMathInElement(container, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false}
+                        ],
+                        throwOnError: false
+                    });
+                    return true;
+                } catch (e) {
+                    console.warn('Error renderizando KaTeX:', e);
+                    return false;
+                }
+            } else {
+                setTimeout(() => {
+                    renderizarKatex(container);
+                }, 500);
+                return false;
+            }
+        }
+
+        // === INICIALIZAR DATOS DE LA TABLA ===
+        function inicializarTabla() {
+            state.tableData = BASE.seleccionarItems(CONFIG.tableData, CANTIDAD_TABLA);
+            state.tableCorrectas = state.tableData.map(item => item.cuanticos);
+            state.tableRespuestas = state.tableData.map(() => ({}));
+        }
+
+        // === FUNCIÓN PARA RENDERIZAR LA TABLA ===
+        function renderTable() {
+            const container = document.getElementById('tableExercise');
+            if (!container) return;
+
+            if (state.tableData.length === 0) {
+                inicializarTabla();
+            }
+
+            let html = `<div class="table-wrapper"><table>
+                <thead>
+                    <tr>
+                        <th style="width:14%;">Elemento/Ion</th>
+                        <th style="width:10%;">n</th>
+                        <th style="width:10%;">l</th>
+                        <th style="width:14%;">m<sub>l</sub></th>
+                        <th style="width:14%;">m<sub>s</sub></th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            state.tableData.forEach((item, idx) => {
+                const simbolo = item.simbolo;
+                const texSimbolo = generarSimboloKaTeX(simbolo);
+                const resp = state.tableRespuestas[idx] || {};
+
+                // Valores correctos
+                const correctN = item.cuanticos.n;
+                const correctL = item.cuanticos.l;
+                const correctMl = item.cuanticos.ml;
+                const correctMs = item.cuanticos.ms;
+
+                // Valores del usuario
+                const userN = resp.n || '';
+                const userL = resp.l || '';
+                const userMl = resp.ml || '';
+                const userMs = resp.ms || '';
+
+                // Determinar si es correcto
+                const isNCorrect = state.evaluado ? (String(userN) === String(correctN)) : true;
+                const isLCorrect = state.evaluado ? (String(userL) === String(correctL)) : true;
+                const isMlCorrect = state.evaluado ? (String(userMl) === String(correctMl)) : true;
+                const isMsCorrect = state.evaluado ? (String(userMs) === String(correctMs)) : true;
+
+                // Mostrar valores
+                const mostrarN = state.evaluado ? correctN : `<input type="text" class="table-input" data-fila="${idx}" data-col="n" value="${userN}" placeholder="n">`;
+                const mostrarL = state.evaluado ? correctL : `<input type="text" class="table-input" data-fila="${idx}" data-col="l" value="${userL}" placeholder="l">`;
+                const mostrarMl = state.evaluado ? correctMl : `<input type="text" class="table-input" data-fila="${idx}" data-col="ml" value="${userMl}" placeholder="ml">`;
+                const mostrarMs = state.evaluado ? correctMs : `<input type="text" class="table-input" data-fila="${idx}" data-col="ms" value="${userMs}" placeholder="ms">`;
+
+                // Clases CSS
+                const classN = state.evaluado ? (isNCorrect ? 'celda-correcta' : 'celda-incorrecta') : '';
+                const classL = state.evaluado ? (isLCorrect ? 'celda-correcta' : 'celda-incorrecta') : '';
+                const classMl = state.evaluado ? (isMlCorrect ? 'celda-correcta' : 'celda-incorrecta') : '';
+                const classMs = state.evaluado ? (isMsCorrect ? 'celda-correcta' : 'celda-incorrecta') : '';
+
+                html += `<tr>
+                    <td style="font-weight:bold; text-align:center;">$$${texSimbolo}$$</td>
+                    <td class="${classN}">${mostrarN}</td>
+                    <td class="${classL}">${mostrarL}</td>
+                    <td class="${classMl}">${mostrarMl}</td>
+                    <td class="${classMs}">${mostrarMs}</td>
+                </tr>`;
+            });
+
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+
+            // Renderizar KaTeX
+            renderizarKatex(container);
+
+            // Fallback HTML si KaTeX falla
+            setTimeout(() => {
+                const fallbackNeeded = container.querySelectorAll('td').length > 0 && 
+                                       container.querySelector('span.katex') === null;
+                if (fallbackNeeded) {
+                    container.querySelectorAll('td').forEach((td, idx) => {
+                        const texto = td.textContent;
+                        const match = texto.match(/\$\$(.*?)\$\$/);
+                        if (match) {
+                            const filaIdx = Math.floor(idx / 5);
+                            if (filaIdx < state.tableData.length) {
+                                const simbolo = state.tableData[filaIdx].simbolo;
+                                td.innerHTML = generarSimboloHTML(simbolo);
+                            }
+                        }
+                    });
+                }
+            }, 2000);
+
+            if (!state.evaluado) {
+                container.querySelectorAll('.table-input').forEach(input => {
+                    input.addEventListener('change', function() {
+                        const fila = parseInt(this.dataset.fila);
+                        const col = this.dataset.col;
+                        if (!state.tableRespuestas[fila]) state.tableRespuestas[fila] = {};
+                        state.tableRespuestas[fila][col] = this.value.trim();
+                    });
+                    input.addEventListener('input', function() {
+                        const fila = parseInt(this.dataset.fila);
+                        const col = this.dataset.col;
+                        if (!state.tableRespuestas[fila]) state.tableRespuestas[fila] = {};
+                        state.tableRespuestas[fila][col] = this.value.trim();
+                    });
+                });
+            }
+        }
+
+        function obtenerRespuestasTabla() {
+            const respuestas = [];
+            const inputs = document.querySelectorAll('#tableExercise .table-input');
+            inputs.forEach(input => {
+                const fila = parseInt(input.dataset.fila);
+                const col = input.dataset.col;
+                if (!respuestas[fila]) respuestas[fila] = {};
+                respuestas[fila][col] = input.value.trim();
+            });
+            return respuestas;
+        }
+
+        function evaluarTabla() {
+            let aciertos = 0;
+            let celdasCompletadas = 0;
+            const columnas = ['n', 'l', 'ml', 'ms'];
+            
+            state.tableRespuestas.forEach((fila, idx) => {
+                if (!fila || !state.tableCorrectas[idx]) return;
+                const correcto = state.tableCorrectas[idx];
+                columnas.forEach(col => {
+                    const valorIngresado = fila[col] || '';
+                    // Solo contar celdas que NO estén vacías
+                    if (valorIngresado.trim() !== '') {
+                        celdasCompletadas++;
+                        const valorCorrecto = String(correcto[col] || '');
+                        if (valorIngresado.trim() === valorCorrecto) {
+                            aciertos++;
+                        }
+                    }
+                });
+            });
+            
+            state.celdasCompletadas = celdasCompletadas;
+            return { aciertos, celdasCompletadas };
+        }
+
+        // === FUNCIONES PRINCIPALES ===
+        function init() {
+            const secciones = CONFIG.secciones;
+            state.preguntasMC = BASE.seleccionarItems(CONFIG.multipleChoice, secciones.multipleChoice.cantidad);
+            state.itemsTF = BASE.seleccionarItems(CONFIG.trueFalse, secciones.trueFalse.cantidad);
+
+            state.mcRespuestas = new Array(state.preguntasMC.length).fill(null);
+            state.tfRespuestas = new Array(state.itemsTF.length).fill(null);
+
+            inicializarTabla();
+            renderTable();
+
+            const intentos = BASE.registrarIntento(CONFIG.claseNumero);
+            document.getElementById('intentoInfo').textContent = `🔄 Intento #${intentos}`;
+
+            renderAll();
+            document.getElementById('evaluateBtn').addEventListener('click', evaluateAll);
+        }
+
+        function renderAll() {
+            MultipleChoice.renderizar('multipleChoice', state.preguntasMC, state.mcRespuestas, state.evaluado);
+            TrueFalse.renderizar('trueFalse', state.itemsTF, state.tfRespuestas, state.evaluado);
+        }
+
+        function evaluateAll() {
+            if (!state.evaluado) {
+                state.mcRespuestas = MultipleChoice.obtenerRespuestas('multipleChoice', state.preguntasMC.length);
+                state.tfRespuestas = TrueFalse.obtenerRespuestas('trueFalse', state.itemsTF.length);
+                state.tableRespuestas = obtenerRespuestasTabla();
+            }
+
+            state.mcCorrectas = MultipleChoice.evaluar(state.preguntasMC, state.mcRespuestas);
+            state.tfCorrectas = TrueFalse.evaluar(state.itemsTF, state.tfRespuestas);
+
+            const resultadoTabla = evaluarTabla();
+            state.tableCorrectas = resultadoTabla.aciertos;
+            const celdasCompletadas = resultadoTabla.celdasCompletadas;
+
+            // Total de preguntas = MC + V/F + TODAS las celdas de la tabla (no solo las completadas)
+            const totalMC = state.preguntasMC.length;
+            const totalTF = state.itemsTF.length;
+            const totalTabla = TOTAL_CELDAS_TABLA; // Usar el total fijo de celdas
+            const totalPreguntas = totalMC + totalTF + totalTabla;
+            const totalCorrectas = state.mcCorrectas + state.tfCorrectas + state.tableCorrectas;
+
+            const nota = BASE.calcularNota(totalCorrectas, totalPreguntas);
+            const aprobado = BASE.estaAprobado(nota);
+
+            BASE.guardarProgreso(CONFIG.claseNumero, totalCorrectas, totalPreguntas, nota);
+
+            state.evaluado = true;
+            renderTable();
+            renderAll();
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <h3>📊 Resultados</h3>
+                <div class="score-box">✅ Correctas: ${totalCorrectas} de ${totalPreguntas} (${Math.round((totalCorrectas/totalPreguntas)*100)}%)</div>
+                <div class="score-details">
+                    <div>📌 Múltiple: ${state.mcCorrectas}/${totalMC}</div>
+                    <div>📊 Tabla: ${state.tableCorrectas}/${totalTabla} (completadas: ${celdasCompletadas})</div>
+                    <div>⚖️ V/F: ${state.tfCorrectas}/${totalTF}</div>
+                </div>
+                <div class="grade-box ${aprobado ? 'approved' : 'failed'}">
+                    <strong>${aprobado ? '🎉 APROBADO 🎉' : '📖 REPROBADO 📖'}</strong><br>
+                    NOTA: ${nota}
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn action-btn-primary" id="restartTestBtn">🔄 Reintentar</button>
+                    <button class="action-btn" id="goToClassBtn">📖 Volver a la clase</button>
+                    <button class="action-btn" id="goToCourseBtn">📘 Ir al curso</button>
+                </div>
+            `;
+            resultsDiv.style.display = 'block';
+
+            document.getElementById('restartTestBtn')?.addEventListener('click', resetTest);
+            document.getElementById('goToClassBtn')?.addEventListener('click', () => BASE.irAClase(CONFIG.claseNumero));
+            document.getElementById('goToCourseBtn')?.addEventListener('click', BASE.irAlCurso);
+
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetTest() {
+            state.evaluado = false;
+            document.getElementById('results').style.display = 'none';
+
+            const secciones = CONFIG.secciones;
+            state.preguntasMC = BASE.seleccionarItems(CONFIG.multipleChoice, secciones.multipleChoice.cantidad);
+            state.itemsTF = BASE.seleccionarItems(CONFIG.trueFalse, secciones.trueFalse.cantidad);
+
+            state.mcRespuestas = new Array(state.preguntasMC.length).fill(null);
+            state.tfRespuestas = new Array(state.itemsTF.length).fill(null);
+
+            inicializarTabla();
+            renderTable();
+
+            const intentos = BASE.registrarIntento(CONFIG.claseNumero);
+            document.getElementById('intentoInfo').textContent = `🔄 Intento #${intentos}`;
+
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>

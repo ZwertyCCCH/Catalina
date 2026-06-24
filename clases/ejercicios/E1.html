@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Clase 1: Modelos Atómicos | Química General</title>
+    <link rel="stylesheet" href="../../css/exercise-style.css">
+</head>
+<body>
+
+<div class="exercise-container">
+    <div class="exercise-header">
+        <h1>📝 Ejercicios: Modelos Atómicos</h1>
+        <div class="subtitle">Clase 1 · Química General</div>
+    </div>
+
+    <div class="info-bar" id="infoBar">
+        <div>📋 <strong>Secciones:</strong> Selección Múltiple (10) + Relación (5) + V/F (5)</div>
+        <div>✅ Exigencia: 60% | Nota máxima: 7.0</div>
+        <div id="intentoInfo">🔄 Intento #1</div>
+    </div>
+
+    <div id="examContent">
+        <!-- SECCIÓN 1: SELECCIÓN MÚLTIPLE -->
+        <div class="section">
+            <div class="section-title">📌 I. Selección Múltiple</div>
+            <p>Selecciona la opción correcta para cada pregunta.</p>
+            <div id="multipleChoice"></div>
+        </div>
+
+        <!-- SECCIÓN 2: RELACIÓN DE COLUMNAS -->
+        <div class="section">
+            <div class="section-title">🔗 II. Relación de Columnas</div>
+            <p>Elige el término que mejor corresponde a cada descripción.</p>
+            <div id="matchExercise"></div>
+        </div>
+
+        <!-- SECCIÓN 3: VERDADERO O FALSO -->
+        <div class="section">
+            <div class="section-title">⚖️ III. Verdadero o Falso</div>
+            <p>Selecciona Verdadero (V) o Falso (F) para cada afirmación.</p>
+            <div id="trueFalse"></div>
+        </div>
+
+        <button class="btn-evaluate" id="evaluateBtn">✅ Evaluar respuestas</button>
+    </div>
+
+    <div id="results" class="results"></div>
+    <div class="footer">Química General · Clase 1: Modelos Atómicos</div>
+</div>
+
+<script src="../../js/exercise-base.js"></script>
+<script src="../../js/exercise-multiple.js"></script>
+<script src="../../js/exercise-match.js"></script>
+<script src="../../js/exercise-tf.js"></script>
+<script src="config/E1-config.js"></script>
+
+<script>
+    (function() {
+        'use strict';
+
+        const BASE = window.EjercicioBase;
+        const CONFIG = window.E1Config;
+
+        let state = {
+            evaluado: false,
+            mcRespuestas: [],
+            matchRespuestas: [],
+            tfRespuestas: [],
+            preguntasMC: [],
+            itemsMatch: [],
+            itemsTF: [],
+            mcCorrectas: 0,
+            matchCorrectas: 0,
+            tfCorrectas: 0
+        };
+
+        function init() {
+            const secciones = CONFIG.secciones;
+            state.preguntasMC = BASE.seleccionarItems(CONFIG.multipleChoice, secciones.multipleChoice.cantidad);
+            state.itemsMatch = BASE.seleccionarItems(CONFIG.match, secciones.match.cantidad);
+            state.itemsTF = BASE.seleccionarItems(CONFIG.trueFalse, secciones.trueFalse.cantidad);
+
+            state.mcRespuestas = new Array(state.preguntasMC.length).fill(null);
+            state.matchRespuestas = new Array(state.itemsMatch.length).fill("");
+            state.tfRespuestas = new Array(state.itemsTF.length).fill(null);
+
+            const intentos = BASE.registrarIntento(CONFIG.claseNumero);
+            document.getElementById('intentoInfo').textContent = `🔄 Intento #${intentos}`;
+
+            renderAll();
+            document.getElementById('evaluateBtn').addEventListener('click', evaluateAll);
+        }
+
+        function renderAll() {
+            MultipleChoice.renderizar('multipleChoice', state.preguntasMC, state.mcRespuestas, state.evaluado);
+
+            const todasOpciones = [...new Set(state.itemsMatch.map(i => i.correct))];
+            MatchExercise.renderizar('matchExercise', state.itemsMatch, todasOpciones, state.matchRespuestas, state.evaluado);
+
+            TrueFalse.renderizar('trueFalse', state.itemsTF, state.tfRespuestas, state.evaluado);
+        }
+
+        function evaluateAll() {
+            if (!state.evaluado) {
+                state.mcRespuestas = MultipleChoice.obtenerRespuestas('multipleChoice', state.preguntasMC.length);
+                state.matchRespuestas = MatchExercise.obtenerRespuestas('matchExercise', state.itemsMatch.length);
+                state.tfRespuestas = TrueFalse.obtenerRespuestas('trueFalse', state.itemsTF.length);
+            }
+
+            state.mcCorrectas = MultipleChoice.evaluar(state.preguntasMC, state.mcRespuestas);
+            state.matchCorrectas = MatchExercise.evaluar(state.itemsMatch, state.matchRespuestas);
+            state.tfCorrectas = TrueFalse.evaluar(state.itemsTF, state.tfRespuestas);
+
+            const totalMC = state.preguntasMC.length;
+            const totalMatch = state.itemsMatch.length;
+            const totalTF = state.itemsTF.length;
+            const totalPreguntas = totalMC + totalMatch + totalTF;
+            const totalCorrectas = state.mcCorrectas + state.matchCorrectas + state.tfCorrectas;
+
+            const nota = BASE.calcularNota(totalCorrectas, totalPreguntas);
+            const aprobado = BASE.estaAprobado(nota);
+
+            BASE.guardarProgreso(CONFIG.claseNumero, totalCorrectas, totalPreguntas, nota);
+
+            state.evaluado = true;
+            renderAll();
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <h3>📊 Resultados</h3>
+                <div class="score-box">✅ Correctas: ${totalCorrectas} de ${totalPreguntas} (${Math.round((totalCorrectas/totalPreguntas)*100)}%)</div>
+                <div class="score-details">
+                    <div>📌 Múltiple: ${state.mcCorrectas}/${totalMC}</div>
+                    <div>🔗 Relación: ${state.matchCorrectas}/${totalMatch}</div>
+                    <div>⚖️ V/F: ${state.tfCorrectas}/${totalTF}</div>
+                </div>
+                <div class="grade-box ${aprobado ? 'approved' : 'failed'}">
+                    <strong>${aprobado ? '🎉 APROBADO 🎉' : '📖 REPROBADO 📖'}</strong><br>
+                    NOTA: ${nota}
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn action-btn-primary" id="restartTestBtn">🔄 Reintentar</button>
+                    <button class="action-btn" id="goToClassBtn">📖 Volver a la clase</button>
+                    <button class="action-btn" id="goToCourseBtn">📘 Ir al curso</button>
+                </div>
+            `;
+            resultsDiv.style.display = 'block';
+
+            document.getElementById('restartTestBtn')?.addEventListener('click', resetTest);
+            document.getElementById('goToClassBtn')?.addEventListener('click', () => BASE.irAClase(CONFIG.claseNumero));
+            document.getElementById('goToCourseBtn')?.addEventListener('click', BASE.irAlCurso);
+
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetTest() {
+            state.evaluado = false;
+            document.getElementById('results').style.display = 'none';
+
+            const secciones = CONFIG.secciones;
+            state.preguntasMC = BASE.seleccionarItems(CONFIG.multipleChoice, secciones.multipleChoice.cantidad);
+            state.itemsMatch = BASE.seleccionarItems(CONFIG.match, secciones.match.cantidad);
+            state.itemsTF = BASE.seleccionarItems(CONFIG.trueFalse, secciones.trueFalse.cantidad);
+
+            state.mcRespuestas = new Array(state.preguntasMC.length).fill(null);
+            state.matchRespuestas = new Array(state.itemsMatch.length).fill("");
+            state.tfRespuestas = new Array(state.itemsTF.length).fill(null);
+
+            const intentos = BASE.registrarIntento(CONFIG.claseNumero);
+            document.getElementById('intentoInfo').textContent = `🔄 Intento #${intentos}`;
+
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
